@@ -3,6 +3,16 @@
 Native Android movie browser built with Kotlin, Jetpack Compose, Material 3, Hilt,
 Navigation Compose, Retrofit, Room, Coroutines, and Flow.
 
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/home.png" alt="Home screen" width="180" />
+  <img src="docs/screenshots/detail.png" alt="Movie detail screen" width="180" />
+  <img src="docs/screenshots/search.png" alt="Search screen" width="180" />
+  <img src="docs/screenshots/lists.png" alt="Lists screen" width="180" />
+  <img src="docs/screenshots/list_detail.png" alt="List detail screen" width="180" />
+</p>
+
 ## Features
 
 - Popular movies from TMDB v3.
@@ -17,7 +27,7 @@ Navigation Compose, Retrofit, Room, Coroutines, and Flow.
 Create `local.properties` in the project root and add a TMDB v3 bearer token:
 
 ```properties
-TMDB_ACCESS_TOKEN=Bearer <your_tmdb_access_token>
+TMDB_ACCESS_TOKEN=<your_tmdb_access_token>
 ```
 
 ## Build

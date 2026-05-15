@@ -12,7 +12,10 @@ interface MovieApiService {
     suspend fun searchMovies(@Query("query") query: String): TmdbMoviePageDto
 
     @GET("movie/{movie_id}")
-    suspend fun getMovieDetail(@Path("movie_id") movieId: String): TmdbMovieDetailDto
+    suspend fun getMovieDetail(
+        @Path("movie_id") movieId: String,
+        @Query("append_to_response") appendToResponse: String = "credits"
+    ): TmdbMovieDetailDto
 
     @GET("genre/movie/list")
     suspend fun getMovieGenres(): TmdbGenreResponseDto

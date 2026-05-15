@@ -1,6 +1,9 @@
 package com.shigure.mywatchlist.core.data
 
 import com.shigure.mywatchlist.core.network.MovieApiService
+import com.shigure.mywatchlist.core.network.TmdbCastMemberDto
+import com.shigure.mywatchlist.core.network.TmdbCreditsDto
+import com.shigure.mywatchlist.core.network.TmdbCrewMemberDto
 import com.shigure.mywatchlist.core.network.TmdbGenreDto
 import com.shigure.mywatchlist.core.network.TmdbGenreResponseDto
 import com.shigure.mywatchlist.core.network.TmdbMovieDetailDto
@@ -20,6 +23,8 @@ class FakeMovieApi(
         private set
     var getMovieDetailCalls = 0
         private set
+    var lastDetailAppendToResponse: String? = null
+        private set
     var getMovieGenresCalls = 0
         private set
 
@@ -33,8 +38,12 @@ class FakeMovieApi(
         return TmdbMoviePageDto(searchResults)
     }
 
-    override suspend fun getMovieDetail(movieId: String): TmdbMovieDetailDto {
+    override suspend fun getMovieDetail(
+        movieId: String,
+        appendToResponse: String
+    ): TmdbMovieDetailDto {
         getMovieDetailCalls += 1
+        lastDetailAppendToResponse = appendToResponse
         return detailMovie
     }
 
@@ -51,8 +60,10 @@ class FailingMovieApi : MovieApiService {
         "Offline"
     )
 
-    override suspend fun getMovieDetail(movieId: String): TmdbMovieDetailDto =
-        throw RuntimeException("Offline")
+    override suspend fun getMovieDetail(
+        movieId: String,
+        appendToResponse: String
+    ): TmdbMovieDetailDto = throw RuntimeException("Offline")
 
     override suspend fun getMovieGenres(): TmdbGenreResponseDto = throw RuntimeException("Offline")
 }
@@ -63,8 +74,10 @@ class ConnectionFailingMovieApi : MovieApiService {
         "Offline"
     )
 
-    override suspend fun getMovieDetail(movieId: String): TmdbMovieDetailDto =
-        throw IOException("Offline")
+    override suspend fun getMovieDetail(
+        movieId: String,
+        appendToResponse: String
+    ): TmdbMovieDetailDto = throw IOException("Offline")
 
     override suspend fun getMovieGenres(): TmdbGenreResponseDto = throw IOException("Offline")
 }
@@ -89,7 +102,14 @@ fun testMovieDetailDto(id: Int, title: String = "Movie $id") = TmdbMovieDetailDt
     voteAverage = 8.0,
     overview = "Overview",
     releaseDate = "2024-01-01",
-    runtime = 120
+    runtime = 120,
+    credits = TmdbCreditsDto(
+        cast = listOf(
+            TmdbCastMemberDto("Lead Actor", order = 0),
+            TmdbCastMemberDto("Supporting Actor", order = 1)
+        ),
+        crew = listOf(TmdbCrewMemberDto("Movie Director", job = "Director"))
+    )
 )
 
 fun testGenreDto(id: Int = TEST_GENRE_ID, name: String = "Action") = TmdbGenreDto(

@@ -143,6 +143,7 @@ class MovieRepositoryTest {
         assertFalse(result.isOffline)
         assertEquals("Fresh Movie", result.data.title)
         assertEquals(1, api.getMovieDetailCalls)
+        assertEquals("credits", api.lastDetailAppendToResponse)
         assertEquals(0, api.getPopularMoviesCalls)
         assertEquals(0, api.getMovieGenresCalls)
     }
@@ -157,6 +158,7 @@ class MovieRepositoryTest {
 
         assertEquals(MovieId("42"), result.data.id)
         assertEquals(1, api.getMovieDetailCalls)
+        assertEquals("credits", api.lastDetailAppendToResponse)
         assertEquals(0, api.getPopularMoviesCalls)
         assertEquals(0, api.searchMoviesCalls)
         assertEquals(0, api.getMovieGenresCalls)
