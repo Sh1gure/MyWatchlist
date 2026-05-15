@@ -1,0 +1,53 @@
+<resources>
+    <string name="common_app_title_lb">My Watchlist</string>
+    <string name="common_nav_home_lb">Home</string>
+    <string name="common_nav_search_lb">Search</string>
+    <string name="common_nav_lists_lb">Lists</string>
+    <string name="common_offline_lb">Offline</string>
+    <string name="common_movie_poster_cd">Poster for %1$s</string>
+    <string name="common_no_connection_title_lb">No connection</string>
+    <string name="common_no_connection_message_lb">Looks like you\'re offline</string>
+    <string name="common_no_connection_dismiss_btn">No, thanks</string>
+
+    <string name="home_open_lists_btn">Open Lists</string>
+    <string name="home_no_connection_lb">No connection</string>
+
+    <string name="search_open_lists_btn">Open Lists</string>
+    <string name="search_no_connection_lb">No connection\nsearch is not available</string>
+    <string name="search_back_cd">Back</string>
+    <string name="search_clear_cd">Clear</string>
+    <string name="search_query_hint">Search movies…</string>
+    <string name="search_start_searching_lb">Start searching</string>
+    <string name="search_empty_results_lb">No results found.</string>
+
+    <string name="detail_open_lists_btn">Open Lists</string>
+    <string name="detail_back_cd">Back</string>
+    <string name="detail_back_btn">Back</string>
+    <string name="detail_add_to_list_cd">Add to list</string>
+    <string name="detail_add_to_list_lb">Add to list</string>
+    <string name="detail_no_lists_available_lb">No lists yet.</string>
+    <string name="detail_create_list_btn">Create list</string>
+    <string name="detail_create_list_dialog_lb">Create list</string>
+    <string name="detail_list_name_lb">List name</string>
+    <string name="detail_done_btn">Done</string>
+    <string name="detail_movie_description_lb">Movie description: %1$s</string>
+    <string name="detail_movie_cast_lb">Cast: %1$s</string>
+
+    <string name="lists_create_list_btn">Create list</string>
+    <string name="lists_create_list_dialog_lb">Create list</string>
+    <string name="lists_rename_list_dialog_lb">Rename list</string>
+    <string name="lists_delete_list_dialog_lb">Delete list</string>
+    <string name="lists_delete_list_message_lb">Delete %1$s?</string>
+    <string name="lists_rename_list_cd">Rename list</string>
+    <string name="lists_delete_list_cd">Delete list</string>
+    <string name="lists_delete_list_btn">Delete</string>
+    <string name="lists_list_name_lb">List name</string>
+    <string name="lists_done_btn">Done</string>
+    <string name="lists_back_btn">Back</string>
+    <plurals name="lists_movie_count_lb">
+        <item quantity="one">%1$d movie</item>
+        <item quantity="other">%1$d movies</item>
+    </plurals>
+    <string name="list_detail_back_cd">Back</string>
+    <string name="list_detail_empty_movies_lb">No movies in this list yet.</string>
+</resources>

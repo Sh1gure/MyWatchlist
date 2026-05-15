@@ -1,0 +1,39 @@
+# Gradle files
+.gradle/
+build/
+
+# Kotlin
+.kotlin/
+
+# Local configuration file (sdk path, etc)
+local.properties
+AGENTS.md
+
+# Android Studio / IntelliJ IDEA
+*.iml
+.idea
+
+# External native build artifacts
+.externalNativeBuild/
+.cxx/
+
+# Log files
+*.log
+
+# Android Profiler / Memory dumps
+*.hprof
+
+# Captured screenshots/videos
+captures/
+
+# OS X files
+.DS_Store
+
+# Keystore files
+*.jks
+*.keystore
+
+# Crashlytics
+crashlytics.properties
+crashlytics-build.properties
+fabric.properties
